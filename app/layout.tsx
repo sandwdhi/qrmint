@@ -1,0 +1,35 @@
+import type { Metadata } from 'next'
+import { DM_Sans, DM_Mono } from 'next/font/google'
+import './globals.css'
+
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  variable: '--font-dm-sans',
+  weight: ['400', '500', '600'],
+})
+
+const dmMono = DM_Mono({
+  subsets: ['latin'],
+  variable: '--font-dm-mono',
+  weight: ['400'],
+})
+
+export const metadata: Metadata = {
+  title: 'QR Code Generator — Free, No Sign-Up',
+  description:
+    'Generate QR codes for URLs, text, vCard, email, SMS, phone, WiFi, and WhatsApp. Download as PNG or SVG. Completely free.',
+  keywords: ['qr code generator', 'free qr code', 'qr code maker', 'qr code download'],
+  openGraph: {
+    title: 'QR Code Generator — Free, No Sign-Up',
+    description: 'Generate beautiful QR codes instantly. No account needed.',
+    type: 'website',
+  },
+}
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${dmSans.variable} ${dmMono.variable}`}>
+      <body>{children}</body>
+    </html>
+  )
+}
